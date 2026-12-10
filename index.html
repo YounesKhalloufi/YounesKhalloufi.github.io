@@ -25,6 +25,17 @@ section{padding:76px 0;border-top:1px solid var(--line)}h2{font-size:clamp(2.2re
 footer{padding:42px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
 @media(max-width:820px){.grid,.projects{grid-template-columns:1fr 1fr}.soft{grid-template-columns:1fr 1fr}.links{display:none}.hero{min-height:auto;grid-template-columns:1fr}.photo{max-width:420px}}
 @media(max-width:540px){.grid,.projects,.soft{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}section{padding:56px 0}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+@keyframes shine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero .eyebrow,.hero h1,.hero .lede,.hero .actions{animation:rise .9s ease both}.hero h1{animation-delay:.12s}.hero .lede{animation-delay:.28s}.hero .actions{animation-delay:.44s}
+h1 em{background-size:220% auto;animation:shine 5s ease-in-out infinite}
+.photo{animation:rise 1s .25s ease both,floaty 6s 1.3s ease-in-out infinite}
+.card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}.card:hover{transform:translateY(-8px) scale(1.015);border-color:rgba(224,82,138,.55);box-shadow:0 32px 80px rgba(0,0,0,.38)}
+.button{transition:transform .25s ease,background .25s ease}.button:hover{transform:translateY(-3px)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.bar i{transform-origin:left;animation:grow 1.4s ease both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -114,5 +125,11 @@ footer{padding:42px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
 </section>
 </main>
 <footer><div class="wrap">Made by Younes Khalloufi ©</div></footer>
+<script>
+const animatedItems=document.querySelectorAll('section:not(.hero) h2,.card');
+animatedItems.forEach((item,index)=>{item.classList.add('reveal');item.style.transitionDelay=((index%3)*90)+'ms';});
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:.12});
+animatedItems.forEach(item=>observer.observe(item));
+</script>
 </body>
 </html>
