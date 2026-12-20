@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://youneskhalloufi.github.io/sitemap.xml
