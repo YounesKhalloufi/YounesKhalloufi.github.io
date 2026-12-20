@@ -67,6 +67,30 @@ h1 em{background-size:220% auto;animation:shine 5s ease-in-out infinite}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
 .bar i{transform-origin:left;animation:grow 1.4s ease both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* Animated background glow */
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;pointer-events:none;opacity:.55}
+body::before{width:520px;height:520px;background:radial-gradient(circle,#6d4bd8,transparent 65%);top:-160px;right:-120px;animation:drift1 16s ease-in-out infinite alternate}
+body::after{width:460px;height:460px;background:radial-gradient(circle,#e0528a,transparent 65%);bottom:-180px;left:-140px;animation:drift2 20s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-140px,120px) scale(1.25)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.15)}to{transform:translate(160px,-110px) scale(.9)}}
+/* Scroll progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#e0528a,#f0b35e,#7cbc54);z-index:50;transition:width .1s linear}
+/* Section titles with growing underline */
+h2{position:relative;display:inline-block}
+h2::after{content:"";position:absolute;left:0;bottom:-10px;height:4px;width:0;border-radius:99px;background:linear-gradient(90deg,#e0528a,#f0b35e,#7cbc54);transition:width 1s ease .2s}
+h2.visible::after{width:72px}
+/* Card light sweep on hover */
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none}
+.card:hover::before{left:130%}
+/* Photo glow ring */
+.photo{box-shadow:0 34px 90px rgba(0,0,0,.45),0 0 0 2px rgba(224,82,138,.35),0 0 60px rgba(109,75,216,.45)}
+/* Buttons glow */
+.button.primary{box-shadow:0 8px 30px rgba(240,177,94,.35)}
+.button:hover{box-shadow:0 12px 34px rgba(224,82,138,.35)}
+/* Brand dot pulse */
+.brand span{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 </style>
 </head>
 <body>
@@ -162,6 +186,8 @@ h1 em{background-size:220% auto;animation:shine 5s ease-in-out infinite}
 </main>
 <footer><div class="wrap">Younes Khalloufi — Computer Engineer, Genoa, Italy · <a href="mailto:youneskhalloufi98@gmail.com">youneskhalloufi98@gmail.com</a></div></footer>
 <script>
+const progress=document.createElement('div');progress.id='progress';document.body.appendChild(progress);
+addEventListener('scroll',()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
 const animatedItems=document.querySelectorAll('section:not(.hero) h2,.card');
 animatedItems.forEach((item,index)=>{item.classList.add('reveal');item.style.transitionDelay=((index%3)*90)+'ms';});
 const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:.12});
